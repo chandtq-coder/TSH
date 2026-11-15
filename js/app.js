@@ -5,13 +5,14 @@ import { parseList, fmtPrice } from "./listparse.js";
 import { fetchRecent, SOURCE_NAME, SOURCE_URL } from "./kqxs.js";
 import { computeBone, hourIndex, fmtLuongChi, boneNumbers, suggestPhones, boneLucky, versesFor, CHI_NAMES, CHI_HOURS, tierOf, moTaQuyUoc } from "./bone.js";
 import { generateLucky, stationsFor, parseDateInput, dateLabel, WEEKDAYS, XSMN } from "./lucky.js";
+import { initAstro, ASTRO_PAGES } from "./astro_ui.js";
 import { GOALS, generateForCarrier, generateAll, carrierPrefixInfo } from "./generator.js";
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const state = { bone: null, boneSeed: 1, boneVariant: 0, tab: "lookup", mode: "phone", seed: 1, suggest: null, cccdForSuggest: null };
+const state = { birth: null, gender: null, bone: null, boneSeed: 1, boneVariant: 0, tab: "lookup", mode: "phone", seed: 1, suggest: null, cccdForSuggest: null };
 
 /* ------------------------------------------------------------------ định dạng ---- */
 const MODES = {
@@ -828,15 +829,36 @@ function renderAbout() {
 }
 
 /* ------------------------------------------------------------------ điều hướng ---- */
-const TABS = ["lookup", "suggest", "list", "lucky", "bone", "learn", "about"];
+const GROUPS = {
+  home: { tabs: ["home"] },
+  thansohoc: { tabs: ["lookup", "suggest", "list", "lucky", "learn"], names: { lookup: "Tra cứu", suggest: "Đề xuất SĐT", list: "Chấm số", lucky: "May mắn", learn: "Kiến thức" } },
+  cancot: { tabs: ["bone", "boneTable"], names: { bone: "Cân xương", boneTable: "Bảng trọng lượng" } },
+  chiemtinh: { tabs: ["astro", ...ASTRO_PAGES.map((p) => p.id)], names: { astro: "Tổng quan", ...Object.fromEntries(ASTRO_PAGES.map((p) => [p.id, p.title.replace("Chiêm tinh ", "CT ")])) } },
+  about: { tabs: ["about"] },
+};
+const GROUP_OF = Object.fromEntries(Object.entries(GROUPS).flatMap(([g, v]) => v.tabs.map((t) => [t, g])));
+const GROUP_ENTRY = { home: "home", thansohoc: "lookup", cancot: "bone", chiemtinh: "astro", about: "about" };
+const TABS = Object.keys(GROUP_OF);
+let onAstroShow = () => {};
+function renderSubnav(group, tab) {
+  const g = GROUPS[group], nav = $("#subnav");
+  nav.hidden = g.tabs.length < 2;
+  if (nav.hidden) return;
+  $(".subnav-in", nav).innerHTML = g.tabs.map((t) => `<button type="button" data-tab="${t}"${t === tab ? ' aria-current="page"' : ""}>${esc(g.names[t])}</button>`).join("");
+  const cur = $("[aria-current]", nav);
+  if (cur) cur.scrollIntoView({ inline: "center", block: "nearest" });
+}
 function setTab(tab, { updateHash = true } = {}) {
-  if (!TABS.includes(tab)) tab = "lookup";
+  if (!TABS.includes(tab)) tab = "home";
   state.tab = tab;
+  const group = GROUP_OF[tab];
   TABS.forEach((t) => { $(`#tab-${t}`).hidden = t !== tab; });
-  $$(".bottom-nav button").forEach((b) => { if (b.dataset.tab === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  $$(".bottom-nav button").forEach((b) => { if (b.dataset.tab === GROUP_ENTRY[group]) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  renderSubnav(group, tab);
   if (updateHash && location.hash !== `#${tab}`) history.replaceState(null, "", `#${tab}`);
   if (tab === "suggest") renderFavs();
   if (tab === "lucky" && !$("#lucky-cccd").value && state.cccdForSuggest) { $("#lucky-cccd").value = formatInput("cccd", state.cccdForSuggest); syncLuckyGender(); }
+  onAstroShow(tab);
   window.scrollTo({ top: 0 });
 }
 
@@ -864,12 +886,15 @@ function init() {
 
   document.addEventListener("click", onDelegatedClick);
   $$(".bottom-nav button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  $("#subnav").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) setTab(b.dataset.tab); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setTab(b.dataset.go); });
+  onAstroShow = initAstro({ state, setTab });
   addEventListener("hashchange", () => setTab(location.hash.slice(1), { updateHash: false }));
 
   renderLearn();
   renderAbout();
   setMode("phone");
-  setTab(location.hash.slice(1) || "lookup", { updateHash: false });
+  setTab(location.hash.slice(1) || "home", { updateHash: false });
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("sw.js").catch(() => { /* ngoại tuyến không khả dụng */ });

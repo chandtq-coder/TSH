@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Thần Số Học Phương Đông</title>
-  <meta name="description" content="Tra cứu và diễn giải số điện thoại, CCCD theo Thần số học phương đông (Bát tinh) và đề xuất SĐT 10 số theo từng nhà mạng Việt Nam.">
+  <title>Chiêm Tinh Học</title>
+  <meta name="description" content="Chiêm Tinh Học: Thần số học (Bát tinh, SĐT, CCCD), Cân cốt toán, chiêm tinh phương Tây, Trung Quốc, Tử vi đẩu số, Cửu tinh, Tứ tượng, Nhị thập bát tú.">
   <meta name="theme-color" content="#a3201d" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#17110f" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -20,14 +20,31 @@
     <div class="wrap header-in">
       <img class="logo" src="icons/icon.svg" alt="" width="40" height="40">
       <div class="titles">
-        <h1>Thần Số Học Phương Đông</h1>
-        <p>Bát tinh · SĐT · CCCD</p>
+        <h1>Chiêm Tinh Học</h1>
+        <p>Thần số học · Cân cốt toán · Chiêm tinh Đông Tây</p>
       </div>
       <button id="install-btn" class="btn small ghost" hidden>Cài ứng dụng</button>
     </div>
   </header>
+  <nav id="subnav" class="subnav" aria-label="Mục con" hidden><div class="wrap subnav-in"></div></nav>
 
   <main id="app" class="wrap" tabindex="-1">
+
+    <!-- ============ TRANG CHỦ ============ -->
+    <section id="tab-home" class="tab" aria-labelledby="h-home">
+      <h2 id="h-home" class="sr-only">Trang chủ</h2>
+      <div id="home-body"></div>
+    </section>
+    <section id="tab-astro" class="tab" hidden></section>
+    <section id="tab-western" class="tab" hidden></section>
+    <section id="tab-chinese" class="tab" hidden></section>
+    <section id="tab-constellations" class="tab" hidden></section>
+    <section id="tab-ziwei" class="tab" hidden></section>
+    <section id="tab-ninestars" class="tab" hidden></section>
+    <section id="tab-eastern" class="tab" hidden></section>
+    <section id="tab-symbols" class="tab" hidden></section>
+    <section id="tab-mansions" class="tab" hidden></section>
+    <section id="tab-boneTable" class="tab" hidden></section>
 
     <!-- ============ TRA CỨU ============ -->
     <section id="tab-lookup" class="tab" aria-labelledby="h-lookup">
@@ -283,12 +300,10 @@
 
   <nav class="bottom-nav" aria-label="Điều hướng chính">
     <div class="wrap nav-in">
-      <button data-tab="lookup" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Tra cứu</span></button>
-      <button data-tab="suggest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4 5.8.5-4.4 3.8 1.4 5.7L12 15.4 7 18.4l1.4-5.7L4 8.9l5.8-.5z"/></svg><span>Đề xuất</span></button>
-      <button data-tab="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Chấm số</span></button>
-      <button data-tab="lucky"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h7M8.5 13.5h7"/></svg><span>May mắn</span></button>
-      <button data-tab="bone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 9l7 6"/></svg><span>Cân xương</span></button>
-      <button data-tab="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5v13c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13"/></svg><span>Kiến thức</span></button>
+      <button data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1 1 0 0 1-1 1h-4v-5H9v5H5a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></button>
+      <button data-tab="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M8.5 10.5h7M8.5 13.5h7"/></svg><span>Thần số học</span></button>
+      <button data-tab="bone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17 14a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM8.5 9l7 6"/></svg><span>Cân cốt toán</span></button>
+      <button data-tab="astro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 5.4 5.8.5-4.4 3.8 1.4 5.7L12 15.4 7 18.4l1.4-5.7L4 8.9l5.8-.5z"/></svg><span>Chiêm tinh</span></button>
       <button data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/></svg><span>Lưu ý</span></button>
     </div>
   </nav>

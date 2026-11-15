@@ -1,4 +1,4 @@
-# Thần Số Học Phương Đông (PWA)
+# Chiêm Tinh Học (PWA)
 
 Ứng dụng web cài được (PWA), chạy hoàn toàn trên thiết bị và dùng được ngoại tuyến:
 
@@ -7,6 +7,15 @@
 - **Kiến thức**: bảng cặp số, quy tắc 0/5, hóa giải, 64 tổ hợp hai sao.
 
 Nội dung dựa trên giáo trình "Thần Số Học Phương Đông". Đây là văn hóa/tín ngưỡng, **không có cơ sở khoa học**; số đề xuất do ứng dụng tạo theo quy tắc, **chưa kiểm tra còn hàng** tại nhà mạng.
+
+## Cấu trúc ứng dụng
+
+- **Trang chủ**: hôm nay (âm lịch, sao Nhị thập bát tú, cửu tinh năm), tra nhanh theo ngày sinh.
+- **Thần số học**: tra cứu SĐT/CCCD, đề xuất SĐT, chấm số, số may mắn, kiến thức.
+- **Cân cốt toán**: cân xương và bảng trọng lượng.
+- **Chiêm tinh**: Chiêm tinh phương Tây, Chiêm tinh Trung Quốc, Chòm sao, Tử vi đẩu số, Tử vi cửu tinh, Tử vi Đông phương, Tứ tượng, Nhị thập bát tú.
+
+Các thuật toán mới (`js/astro.js`, `js/ziwei.js`) được đối chiếu với `iztro` và `lunar-javascript` (devDependencies) trong `npm test`; thiếu thư viện thì các test đối chiếu tự bỏ qua. Công cụ phương Tây chỉ tính cung Mặt Trời; lá số Tử vi là bản cơ bản (chưa có miếu/hãm, Tuần/Triệt, lưu niên).
 
 ## Chạy
 ```

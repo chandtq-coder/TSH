@@ -4,5 +4,12 @@
   "private": true,
   "type": "module",
   "description": "PWA tra cứu SĐT/CCCD theo Thần số học phương đông và đề xuất SĐT theo nhà mạng",
-  "scripts": { "test": "node --test tests/*.test.mjs", "start": "python3 -m http.server 8080" }
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "iztro": "^2.6.5",
+    "lunar-javascript": "^1.7.8"
+  }
 }

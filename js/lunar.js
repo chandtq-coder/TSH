@@ -4,7 +4,7 @@
 const PI = Math.PI;
 const INT = (d) => Math.floor(d);
 
-function jdFromDate(dd, mm, yy) {
+export function jdFromDate(dd, mm, yy) {
   const a = INT((14 - mm) / 12);
   const y = yy + 4800 - a;
   const m = mm + 12 * a - 3;
