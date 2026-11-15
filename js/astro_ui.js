@@ -116,6 +116,15 @@ export function initAstro({ state, setTab }) {
         </div>
       </section>
 
+      <h3 class="section-title">Phong thủy</h3>
+      <section class="card group-card">
+        <p>Phong thủy nhà ở và mồ mả theo Bát trạch, Tứ tượng; xem hướng nhà, bố trí, tuổi làm nhà, tuổi tu tạo.</p>
+        <div class="chip-links">
+          <button type="button" class="btn ghost small" data-go="duongtrach">Dương trạch</button>
+          <button type="button" class="btn ghost small" data-go="amtrach">Âm trạch</button>
+        </div>
+      </section>
+
       <h3 class="section-title">Chiêm tinh</h3>
       <div class="tiles">${tiles}</div>`;
     $("#quick-form").addEventListener("submit", (e) => { e.preventDefault(); quickLookup(); });
@@ -533,3 +542,5 @@ export function initAstro({ state, setTab }) {
     }
   };
 }
+
+export const ui = { esc, $, pad, parseDateValue, todayParts, toISO, dmy, err, genderField, genderOf, pageHead, NOTE, kdet, row };

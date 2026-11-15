@@ -6,6 +6,7 @@ import { fetchRecent, SOURCE_NAME, SOURCE_URL } from "./kqxs.js";
 import { computeBone, hourIndex, fmtLuongChi, boneNumbers, suggestPhones, boneLucky, versesFor, CHI_NAMES, CHI_HOURS, tierOf, moTaQuyUoc } from "./bone.js";
 import { generateLucky, stationsFor, parseDateInput, dateLabel, WEEKDAYS, XSMN } from "./lucky.js";
 import { initAstro, ASTRO_PAGES } from "./astro_ui.js";
+import { initFengshui } from "./fengshui_ui.js";
 import { GOALS, generateForCarrier, generateAll, carrierPrefixInfo } from "./generator.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -834,12 +835,14 @@ const GROUPS = {
   thansohoc: { tabs: ["lookup", "suggest", "list", "lucky", "learn"], names: { lookup: "Tra cứu", suggest: "Đề xuất SĐT", list: "Chấm số", lucky: "May mắn", learn: "Kiến thức" } },
   cancot: { tabs: ["bone", "boneTable"], names: { bone: "Cân xương", boneTable: "Bảng trọng lượng" } },
   chiemtinh: { tabs: ["astro", ...ASTRO_PAGES.map((p) => p.id)], names: { astro: "Tổng quan", ...Object.fromEntries(ASTRO_PAGES.map((p) => [p.id, p.title.replace("Chiêm tinh ", "CT ")])) } },
+  phongthuy: { tabs: ["fs", "duongtrach", "amtrach"], names: { fs: "Tổng quan", duongtrach: "Dương trạch", amtrach: "Âm trạch" } },
   about: { tabs: ["about"] },
 };
 const GROUP_OF = Object.fromEntries(Object.entries(GROUPS).flatMap(([g, v]) => v.tabs.map((t) => [t, g])));
-const GROUP_ENTRY = { home: "home", thansohoc: "lookup", cancot: "bone", chiemtinh: "astro", about: "about" };
+const GROUP_ENTRY = { home: "home", thansohoc: "lookup", cancot: "bone", chiemtinh: "astro", phongthuy: "fs", about: "about" };
 const TABS = Object.keys(GROUP_OF);
 let onAstroShow = () => {};
+let onFsShow = () => {};
 function renderSubnav(group, tab) {
   const g = GROUPS[group], nav = $("#subnav");
   nav.hidden = g.tabs.length < 2;
@@ -859,6 +862,7 @@ function setTab(tab, { updateHash = true } = {}) {
   if (tab === "suggest") renderFavs();
   if (tab === "lucky" && !$("#lucky-cccd").value && state.cccdForSuggest) { $("#lucky-cccd").value = formatInput("cccd", state.cccdForSuggest); syncLuckyGender(); }
   onAstroShow(tab);
+  onFsShow(tab);
   window.scrollTo({ top: 0 });
 }
 
@@ -889,6 +893,7 @@ function init() {
   $("#subnav").addEventListener("click", (e) => { const b = e.target.closest("button[data-tab]"); if (b) setTab(b.dataset.tab); });
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) setTab(b.dataset.go); });
   onAstroShow = initAstro({ state, setTab });
+  onFsShow = initFengshui({ state });
   addEventListener("hashchange", () => setTab(location.hash.slice(1), { updateHash: false }));
 
   renderLearn();
