@@ -13,7 +13,7 @@ Nội dung dựa trên giáo trình "Thần Số Học Phương Đông". Đây l
 - **Trang chủ**: hôm nay (âm lịch, sao Nhị thập bát tú, cửu tinh năm), tra nhanh theo ngày sinh.
 - **Thần số học**: tra cứu SĐT/CCCD, đề xuất SĐT, chấm số, số may mắn, kiến thức.
 - **Cân cốt toán**: cân xương và bảng trọng lượng.
-- **Phong thủy**: Dương trạch (hướng nhà theo Bát trạch, bố trí, tuổi làm nhà: Kim lâu, Hoang ốc, Tam tai) và Âm trạch (nguyên tắc chọn đất, hướng mộ, tuổi tu tạo; không tính trùng tang vì nguồn không thống nhất).
+- **Phong thủy**: Dương trạch (hướng nhà theo Bát trạch, bố trí, tuổi làm nhà: Kim lâu, Hoang ốc, Tam tai) và Âm trạch (nguyên tắc chọn đất, hướng mộ, tuổi tu tạo; kèm kiểm tra Trùng tang, Tam tang theo khẩu quyết cổ Trung Quốc).
 - **Chiêm tinh**: Chiêm tinh phương Tây, Chiêm tinh Trung Quốc, Chòm sao, Tử vi đẩu số, Tử vi cửu tinh, Tử vi Đông phương, Tứ tượng, Nhị thập bát tú.
 
 Các thuật toán mới (`js/astro.js`, `js/ziwei.js`) được đối chiếu với `iztro` và `lunar-javascript` (devDependencies) trong `npm test`; thiếu thư viện thì các test đối chiếu tự bỏ qua. Công cụ phương Tây chỉ tính cung Mặt Trời; lá số Tử vi là bản cơ bản (chưa có miếu/hãm, Tuần/Triệt, lưu niên).

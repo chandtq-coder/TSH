@@ -45,3 +45,29 @@ test("Năm làm nhà: Kim lâu, Hoang ốc, Tam tai và Âm trạch", () => {
   assert.ok(a.deceased.relation.length >= 1);
   assert.equal(amTrach({ ownerLunarYear: 1988, viewYear: 2026 }).deceased, null);
 });
+
+import { createRequire } from "node:module";
+import { dayCanChi, trungTang, TRUNG_TANG, TAM_TANG } from "../js/fengshui.js";
+const req = createRequire(import.meta.url);
+let LJ = null; try { LJ = req("lunar-javascript"); } catch { /* chưa cài */ }
+
+test("Can Chi của ngày: mốc 1/1/2000 là Mậu Ngọ", () => {
+  assert.deepEqual(dayCanChi(1, 1, 2000), { can: "Mậu", chi: "Ngọ" });
+});
+(LJ ? test : (n, f) => test(n, { skip: "chưa cài lunar-javascript" }, () => {}))("Can Chi của ngày khớp lunar-javascript (3.000 ngày)", () => {
+  const ZH = { 甲: "Giáp", 乙: "Ất", 丙: "Bính", 丁: "Đinh", 戊: "Mậu", 己: "Kỷ", 庚: "Canh", 辛: "Tân", 壬: "Nhâm", 癸: "Quý", 子: "Tý", 丑: "Sửu", 寅: "Dần", 卯: "Mão", 辰: "Thìn", 巳: "Tỵ", 午: "Ngọ", 未: "Mùi", 申: "Thân", 酉: "Dậu", 戌: "Tuất", 亥: "Hợi" };
+  for (let i = 0; i < 3000; i++) {
+    const d = new Date(1950, 0, 1 + i * 9);
+    const s = LJ.Solar.fromYmd(d.getFullYear(), d.getMonth() + 1, d.getDate()).getLunar();
+    const mine = dayCanChi(d.getDate(), d.getMonth() + 1, d.getFullYear());
+    assert.equal(`${mine.can} ${mine.chi}`, `${ZH[s.getDayGan()]} ${ZH[s.getDayZhi()]}`, d.toDateString());
+  }
+});
+test("Trùng tang theo khẩu quyết: mỗi tháng đúng 2 can, tháng đối nhau (n và n+6) giống nhau", () => {
+  for (let m = 1; m <= 12; m++) assert.equal(TRUNG_TANG[m].length, 2);
+  for (let m = 1; m <= 6; m++) if ([1, 2, 4, 5].includes(m)) assert.deepEqual(TRUNG_TANG[m], TRUNG_TANG[m + 6]);
+  assert.deepEqual([1, 4, 7, 10].map(TAM_TANG), ["Thìn", "Mùi", "Tuất", "Sửu"]);
+  // 1/1/2000 là ngày Mậu Ngọ; giả sử tháng 3 âm lịch: Mậu thuộc trùng tang
+  assert.equal(trungTang(1, 1, 2000, 3).flags.some((f) => f.kind === "Trùng tang"), true);
+  assert.equal(trungTang(1, 1, 2000, 1).flags.length, 0);
+});

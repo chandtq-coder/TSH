@@ -3,6 +3,7 @@
 import { TRI_DIR, DONG_TU_MENH, TAY_TU_MENH, TAM_HOP } from "./astro_data.js";
 import { kuaOf, directionsOf, GOOD_DIRS, BAD_DIRS, ageMu, kimLau, tamTai, chiRelation, chiIndexOfYear, canChiOfYear } from "./astro.js";
 import { ANIMALS } from "./astro_data.js";
+import { jdFromDate } from "./lunar.js";
 
 export const DIRECTIONS = ["Bắc", "Đông Bắc", "Đông", "Đông Nam", "Nam", "Tây Nam", "Tây", "Tây Bắc"];
 export const OPPOSITE = { "Bắc": "Nam", "Nam": "Bắc", "Đông": "Tây", "Tây": "Đông", "Đông Bắc": "Tây Nam", "Tây Nam": "Đông Bắc", "Đông Nam": "Tây Bắc", "Tây Bắc": "Đông Nam" };
@@ -90,6 +91,27 @@ export function amTrach({ ownerLunarYear, deceasedLunarYear, deceasedGender, vie
     };
   }
   return { owner, deceased };
+}
+
+// ---- Trùng tang, Tam tang, Thiên địa trùng tang (nguồn Trung Quốc: 《协纪辨方书》/《天师通书》 qua các bài tổng hợp; xem ghi chú trong giao diện) ----
+const DAY_CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+const DAY_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+export function dayCanChi(day, month, year) {
+  const j = jdFromDate(day, month, year);
+  return { can: DAY_CAN[(((j + 9) % 10) + 10) % 10], chi: DAY_CHI[(((j + 1) % 12) + 12) % 12] };
+}
+// Khẩu quyết: “Chính thất liên Canh Giáp, nhị bát Ất Tân đương, ngũ đông Đinh Quý thị, tứ thập Bính Nhâm phương, tam lục cửu lạp nguyệt, Mậu Kỷ thị trùng tang.”
+export const TRUNG_TANG = { 1: ["Giáp", "Canh"], 7: ["Giáp", "Canh"], 2: ["Ất", "Tân"], 8: ["Ất", "Tân"], 5: ["Đinh", "Quý"], 11: ["Đinh", "Quý"], 4: ["Bính", "Nhâm"], 10: ["Bính", "Nhâm"], 3: ["Mậu", "Kỷ"], 6: ["Mậu", "Kỷ"], 9: ["Mậu", "Kỷ"], 12: ["Mậu", "Kỷ"] };
+// Tam tang: xuân (tháng 1–3) ngày Thìn, hạ (4–6) ngày Mùi, thu (7–9) ngày Tuất, đông (10–12) ngày Sửu.
+export const TAM_TANG = (m) => ["Thìn", "Mùi", "Tuất", "Sửu"][Math.floor((m - 1) / 3)];
+// Kiểm tra một ngày dương lịch (tháng âm lịch lấy theo lịch âm; cổ thư dùng “nguyệt kiến” theo tiết khí nên có thể lệch quanh đầu tháng).
+export function trungTang(day, month, year, lunarMonth) {
+  const dc = dayCanChi(day, month, year);
+  const flags = [];
+  if (TRUNG_TANG[lunarMonth].includes(dc.can)) flags.push({ kind: "Trùng tang", note: `Tháng ${lunarMonth} kỵ ngày ${TRUNG_TANG[lunarMonth].join(", ")}; ngày ${dc.can} ${dc.chi} phạm. Dân gian cho là “một người đi kéo theo một người”.` });
+  if (dc.chi === TAM_TANG(lunarMonth)) flags.push({ kind: "Tam tang", note: `Tháng ${lunarMonth} kỵ ngày ${TAM_TANG(lunarMonth)}; ngày ${dc.can} ${dc.chi} phạm.` });
+  if (dc.chi === "Tỵ" || dc.chi === "Hợi") flags.push({ kind: "Thiên địa trùng tang", note: `Ngày ${dc.chi} hằng tháng được xem là ngày đại kỵ về trùng tang.` });
+  return { dayCanChi: `${dc.can} ${dc.chi}`, ...dc, flags, ok: flags.length === 0 };
 }
 
 export { TAM_HOP };

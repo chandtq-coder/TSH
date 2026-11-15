@@ -2,7 +2,7 @@
 import { ui } from "./astro_ui.js";
 import { solarToLunar } from "./lunar.js";
 import { FOUR_SYMBOLS } from "./astro_data.js";
-import { DIRECTIONS, duongTrach, verdictDuongTrach, buildYearCheck, amTrach, HOANG_OC } from "./fengshui.js";
+import { DIRECTIONS, TRUNG_TANG, trungTang, duongTrach, verdictDuongTrach, buildYearCheck, amTrach, HOANG_OC } from "./fengshui.js";
 import { GOOD_DIRS, BAD_DIRS, canChiOfYear } from "./astro.js";
 
 const { esc, $, parseDateValue, todayParts, toISO, err, genderField, genderOf, pageHead, kdet, row } = ui;
@@ -98,15 +98,41 @@ export function initFengshui({ state }) {
         <p id="a-error" class="error" role="alert" hidden></p>
       </form>
       <div id="a-result" aria-live="polite"></div>
+      <form id="t-form" class="card form" novalidate>
+        <h3>Kiểm tra Trùng tang</h3>
+        <div class="grid2">
+          <div><label for="t-death">Ngày mất</label><input id="t-death" type="date" min="1900-01-01"></div>
+          <div><label for="t-burial">Ngày dự kiến an táng, cải táng</label><input id="t-burial" type="date" min="1900-01-01"></div>
+        </div>
+        <p class="hint">Nhập một hoặc cả hai ngày (dương lịch). Cổ thư xét cả ngày mất lẫn ngày đưa tang, an táng.</p>
+        <div class="actions"><button type="submit" class="btn primary">Kiểm tra</button></div>
+        <p id="t-error" class="error" role="alert" hidden></p>
+        <div id="t-result" aria-live="polite"></div>
+      </form>
       ${kdet("Nguyên tắc chọn đất (Tứ tượng)", `<ul class="plain">${four}</ul><p class="hint">Mô hình “tứ linh sa” bao quanh huyệt được dùng cho cả Dương trạch và Âm trạch.</p>`, true)}
-      ${kdet("Những điều cần lưu ý", `<ul class="plain"><li><b>Hướng mộ:</b> các trường phái khác nhau; có nơi theo mệnh người mất, có nơi theo mệnh con trưởng hoặc theo thế đất thực tế. Ứng dụng đưa ra tham khảo theo Bát trạch của người mất.</li><li><b>Trùng tang, trùng phục, giờ kỵ:</b> các nguồn dân gian không thống nhất cách tính nên ứng dụng <b>không tính</b> phần này; hãy hỏi người am hiểu ở địa phương.</li><li><b>Tuổi người đứng ra:</b> nhiều gia đình tránh tu tạo, cải táng khi người chủ sự phạm Kim lâu, Hoang ốc, Tam tai, hoặc tuổi xung với người mất.</li><li><b>Pháp luật:</b> việc chôn cất, cải táng, di dời phải theo quy định của địa phương về vệ sinh môi trường và quy hoạch nghĩa trang.</li></ul>`)}
+      ${kdet("Nguồn gốc Trùng tang (đối chiếu nguồn Trung Quốc)", `<p><b>Khẩu quyết (重丧日):</b> “正七连庚甲, 二八乙辛当, 五冬丁癸是, 四十丙壬方, 三六九腊月, 戊己是重丧.” Nghĩa là tháng 1 và 7 kỵ ngày Giáp, Canh; tháng 2 và 8 kỵ Ất, Tân; tháng 5 và 11 kỵ Đinh, Quý; tháng 4 và 10 kỵ Bính, Nhâm; tháng 3, 6, 9, 12 kỵ Mậu, Kỷ.</p><p><b>Tam tang (三丧日):</b> “春龙滚滚夏羊肥, 秋犬冬牛主事亏”: xuân ngày Thìn, hạ ngày Mùi, thu ngày Tuất, đông ngày Sửu. <b>Thiên địa trùng tang:</b> ngày Tỵ và Hợi mỗi tháng.</p><ul class="plain"><li>Nguồn: bài tổng hợp trên Sohu trích 《天师通书》, 《阴宅秘旨》, 《地理新书》; một bài khác trích 《协纪辨方书》 (tháng 1 và 7 là Giáp, Canh; tháng 4 và 10 là Bính, Nhâm). Các nguồn nhất quán về nhóm tháng và can ngày.</li><li><b>Khác biệt giữa các nguồn:</b> một số bản liệt kê “tháng 1 ngày Giáp, tháng 7 ngày Canh” (tách thành trùng và phục), bản khác gộp cả hai; ứng dụng dùng bản gộp (cả Giáp lẫn Canh) cho thận trọng. Cổ thư tính theo nguyệt kiến (tháng tiết khí), còn ứng dụng dùng tháng âm lịch nên có thể lệch quanh đầu tháng. Các bảng “ngày mùng 7, 19…” lưu hành ở Việt Nam là hệ khác (“ám trùng”) và không dùng ở đây.</li><li>Tài liệu Trung Quốc xếp Trùng tang, Tam tang vào tục “tuyển nhật” dân gian, không có cơ sở khoa học.</li></ul>`)}
+      ${kdet("Những điều cần lưu ý", `<ul class="plain"><li><b>Hướng mộ:</b> các trường phái khác nhau; có nơi theo mệnh người mất, có nơi theo mệnh con trưởng hoặc theo thế đất thực tế. Ứng dụng đưa ra tham khảo theo Bát trạch của người mất.</li><li><b>Trùng tang:</b> tính theo khẩu quyết cổ (xem “Nguồn gốc”); đây là quan niệm dân gian, chỉ để tham khảo. Giờ kỵ và hóa giải chưa có trong ứng dụng.</li><li><b>Tuổi người đứng ra:</b> nhiều gia đình tránh tu tạo, cải táng khi người chủ sự phạm Kim lâu, Hoang ốc, Tam tai, hoặc tuổi xung với người mất.</li><li><b>Pháp luật:</b> việc chôn cất, cải táng, di dời phải theo quy định của địa phương về vệ sinh môi trường và quy hoạch nghĩa trang.</li></ul>`)}
       ${NOTE}`;
     $("#am-checks").addEventListener("change", () => {
       const n = document.querySelectorAll(".am-chk:checked").length;
       $("#am-score").textContent = `Đã đạt ${n}/8 tiêu chí. ${n >= 7 ? "Địa thế khá thuận lợi theo các tiêu chí này." : n >= 4 ? "Mức trung bình, nên cân nhắc thêm hoặc hỏi người am hiểu." : "Còn nhiều điểm chưa thuận, nên tìm vị trí khác hoặc xử lý trước."}`;
     });
     $("#a-form").addEventListener("submit", (e) => { e.preventDefault(); runAm(); });
+    $("#t-form").addEventListener("submit", (e) => { e.preventDefault(); runTrung(); });
   }
+  function runTrung() {
+    const e = $("#t-error");
+    err(e, "");
+    const items = [["Ngày mất", $("#t-death").value], ["Ngày an táng", $("#t-burial").value]].map(([n, v]) => [n, parseDateValue(v)]).filter(([, d]) => d);
+    if (!items.length) { err(e, "Hãy chọn ít nhất một ngày."); return; }
+    $("#t-result").innerHTML = items.map(([n, d]) => {
+      const lun = solarToLunar(d.d, d.m, d.y);
+      const r = trungTang(d.d, d.m, d.y, lun.month);
+      const list = r.ok ? [{ tone: "good", text: "Không phạm Trùng tang, Tam tang, Thiên địa trùng tang theo khẩu quyết." }] : r.flags.map((f) => ({ tone: "bad", text: `<b>${esc(f.kind)}:</b> ${esc(f.note)}` }));
+      return `<h4>${esc(n)}: ${ui.dmy(d)} (ngày ${esc(r.dayCanChi)}, âm lịch ${lun.day}/${lun.month}${lun.leap ? " nhuận" : ""}/${lun.year})</h4>${flags(list)}`;
+    }).join("");
+  }
+
   function runAm() {
     const e = $("#a-error");
     err(e, "");
